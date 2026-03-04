@@ -2,6 +2,14 @@
 const props = defineProps({
   article: Object,
 })
+
+const categoriesColors = {
+  sciences: ['#be80ff', '#6325ff'],
+  sante: ['#ff6b9f', '#ff4e52'],
+  planete: ['#9fcb5c', '#069849'],
+  maison: ['#fa9761', '#ff5957'],
+  tech: ['#49adfa', '#2a3df7'],
+}
 </script>
 <template>
   <main>
@@ -30,7 +38,14 @@ main img {
 }
 
 span {
-  color: #8c57fe;
+  background: linear-gradient(
+    45deg,
+    v-bind('categoriesColors[article.category][0]'),
+    v-bind('categoriesColors[article.category][1]')
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin-right: 10px;
   font-weight: bold;
   font-size: 12px;

@@ -41,7 +41,10 @@ img {
 }
 
 span {
-  color: #8c57fe;
+  background: linear-gradient(to right, #be80ff, #6325ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin-right: 10px;
 }
 
